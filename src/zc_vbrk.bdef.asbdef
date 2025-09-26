@@ -1,0 +1,26 @@
+managed implementation in class zbp_c_vbrk unique;
+
+strict ( 2 );
+define behavior for zc_vbrk //alias <alias_name>
+with unmanaged save
+//persistent table zvbrk
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  validation checkPayer on save {create;update; field Payer;}
+
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) DocumentNumber;
+  event DocumentCreated;
+  mapping for zvbrk corresponding {
+        DocumentNumber = vbeln;
+        BillingDate = fkdat;
+        Currency = waerk;
+        NetValue = netwr;
+        Payer = kunrg;
+
+  }
+}

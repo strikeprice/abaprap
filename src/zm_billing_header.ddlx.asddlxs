@@ -1,0 +1,16 @@
+@Metadata.layer: #CUSTOMER
+annotate entity zc_billing_header
+    with 
+{
+@UI.lineItem: [{ position: 10, label: 'Document Number' }]
+    DocumentNumber;
+    @UI.lineItem: [{ position: 20, label: 'Document Date' }]
+    BillingDate;
+    @UI.lineItem: [{ position: 30, label: 'Net Value' }]
+    NetValue;
+    @UI.lineItem: [{ position: 40, label: 'Currency' }]
+    Currency;
+    @UI.lineItem: [{ position: 50, label: 'Payer' }]
+    Payer;
+    
+}

@@ -1,0 +1,38 @@
+@Metadata.layer: #CUSTOMER
+annotate entity zc_vbrk
+    with 
+{
+   @UI:{ 
+    facet: [{ id: 'Header', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, position: 10, label: 'Header'}
+            
+           ],
+    lineItem: [{ position: 10, label: 'Document' }],
+    
+    selectionField: [{ position: 10 }]
+}
+
+    DocumentNumber;
+    @UI:{ 
+    lineItem: [{ position: 20, label: 'Date' }],
+    identification: [{ position: 20, label: 'Date' }]
+    }
+    BillingDate;
+    @UI:{ 
+    lineItem: [{ position: 30, label: 'Net Value' }],
+    identification: [{ position: 30, label: 'Net Value' }]
+    }
+    @Search.defaultSearchElement: true
+    NetValue;
+    @UI:{ 
+    lineItem: [{ position: 40, label: 'Currency' }],
+    identification: [{ position: 40, label: 'Currency' }]
+    }
+    Currency;
+    @UI:{ 
+    lineItem: [{ position: 50, label: 'Payer' }],
+    identification: [{ position: 50, label: 'Payer' }]
+    }
+    Payer;
+    
+    
+}

@@ -1,0 +1,44 @@
+@Metadata.layer: #CUSTOMER
+@Search.searchable: true
+@UI.headerInfo:{ typeNamePlural: 'Billing Documents',
+                 typeName: 'Document',
+                 title.value: 'DocumentNumber' }
+annotate entity zc_billing_document
+    with 
+{
+@UI:{ 
+    facet: [{ id: 'Header', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, position: 10, label: 'Header'},
+            { id: 'Item', purpose: #STANDARD, type: #LINEITEM_REFERENCE, targetElement: '_Item', position: 20, label: 'Item' }
+           ],
+    lineItem: [{ position: 10, label: 'Document' }],
+    identification: [{ position: 10, label: 'Document' }],
+    selectionField: [{ position: 10 }]
+}
+    @Search.defaultSearchElement: true
+    DocumentNumber;
+    @UI:{ 
+    lineItem: [{ position: 20, label: 'Date' }],
+    identification: [{ position: 20, label: 'Date' }]
+    }
+    BillingDate;
+    @UI:{ 
+    lineItem: [{ position: 30, label: 'Net Value' }],
+    identification: [{ position: 30, label: 'Net Value' }]
+    }
+    @Search.defaultSearchElement: true
+    NetValue;
+    @UI.hidden: true
+    Currency;
+    @UI:{ 
+    lineItem: [{ position: 40, label: 'Name' }],
+    identification: [{ position: 40, label: 'Name' }]
+    }
+    Name;
+    @UI:{ 
+    lineItem: [{ position: 50, label: 'Country' }],
+    identification: [{ position: 50, label: 'Country' }]
+    }
+    Country;
+    
+    
+}

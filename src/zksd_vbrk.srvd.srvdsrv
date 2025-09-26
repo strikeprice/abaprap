@@ -1,0 +1,4 @@
+@EndUserText.label: 'test'
+define service Zksd_vbrk {
+  expose zc_vbrk;
+}

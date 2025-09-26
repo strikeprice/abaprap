@@ -1,0 +1,4 @@
+@EndUserText.label: 'Billing Header'
+define service Zsd_billing_header {
+  expose zc_billing_header as Header;
+}
